@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MerchLister</title>
+<meta name="description" content="Upload your Merch by Amazon design and get a full, policy-safe listing in seconds.">
+<meta name="theme-color" content="#0a5cff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <b id="brandName">MerchLister</b>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select>
+  <button id="btnAccount" class="hidden" data-t="account"></button>
+</div></header>
+<div class="lines"><i style="background:var(--red)"></i><i style="background:var(--amber)"></i><i style="background:var(--green)"></i></div>
+<div id="banner" class="banner hidden"></div>
+
+<!-- ============ AUTH ============ -->
+<section id="vAuth" class="auth hidden">
+  <h1 data-t="heroTitle"></h1>
+  <p class="hint" style="font-size:16px" data-t="heroSub"></p>
+  <div class="tabs"><button id="tabIn" class="on" data-t="signIn"></button><button id="tabUp" data-t="signUp"></button></div>
+  <form id="fAuth">
+    <label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" required class="ltr">
+    <label for="pw" data-t="password"></label><input id="pw" type="password" autocomplete="current-password" minlength="6" required class="ltr">
+    <button class="main" id="btnAuth" type="submit"></button>
+    <p class="err" id="authErr"></p>
+    <p class="okt" id="authOk"></p>
+    <button type="button" class="link" id="btnForgot" style="color:var(--blue)" data-t="forgot"></button>
+  </form>
+  <p class="hint" data-t="trialNote"></p>
+</section>
+
+<!-- ============ NEW PASSWORD (after reset link) ============ -->
+<section id="vRecover" class="auth hidden">
+  <h1 data-t="newPw"></h1>
+  <form id="fRecover">
+    <label for="pw2" data-t="password"></label><input id="pw2" type="password" autocomplete="new-password" minlength="6" required class="ltr">
+    <button class="main" type="submit" data-t="save"></button>
+    <p class="err" id="recErr"></p>
+  </form>
+</section>
+
+<!-- ============ GENERATOR ============ -->
+<main id="vApp" class="wrap grid2 hidden">
+  <section>
+    <div class="st" style="--c:var(--blue)">
+      <span class="dot"></span>
+      <h2 data-t="upload"></h2>
+      <label id="drop" for="file">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <img id="prev" class="hidden" alt="">
+        <span id="dropt"><b data-t="tapPick"></b><br><span data-t="pickSub"></span></span>
+      </label>
+      <button type="button" id="rm" class="link hidden" data-t="removeImg"></button>
+      <label for="notes" data-t="notes"></label>
+      <textarea id="notes" rows="2"></textarea>
+      <label for="dtext" data-t="dtext"></label>
+      <input id="dtext" class="ltr" placeholder="But First, Coffee">
+      <div class="row">
+        <div><label for="aud" data-t="audience"></label><input id="aud"></div>
+        <div><label for="prod" data-t="product"></label>
+          <select id="prod"><option>T-Shirt</option><option>Hoodie</option><option>Sweatshirt</option><option>Long Sleeve</option><option>Tank Top</option><option>V-Neck</option><option>Raglan</option><option>PopSocket</option><option>Phone Case</option><option>Tote Bag</option><option>Throw Pillow</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="mkt" data-t="market"></label>
+          <select id="mkt"><option value="us">Amazon.com</option><option value="uk">Amazon.co.uk</option><option value="de">Amazon.de</option><option value="fr">Amazon.fr</option><option value="it">Amazon.it</option><option value="es">Amazon.es</option><option value="jp">Amazon.co.jp</option></select></div>
+        <div><label for="tone" data-t="tone"></label>
+          <select id="tone"></select></div>
+      </div>
+      <button id="gen" type="button" class="main" data-t="generate"></button>
+      <p class="err" id="genErr"></p>
+      <p class="hint" data-t="safeNote"></p>
+    </div>
+    <div class="st last" style="--c:var(--amber);margin-top:28px">
+      <span class="dot"></span>
+      <h2 data-t="history"></h2>
+      <div id="hist"></div>
+      <p class="hint" id="nohist" data-t="histNote"></p>
+    </div>
+  </section>
+  <section>
+    <div class="st last" style="--c:var(--green)">
+      <span class="dot"></span>
+      <h2 data-t="listing"></h2>
+      <div class="card">
+        <p id="busy" class="okt hidden" style="color:var(--blue)" data-t="writing"></p>
+        <p id="seen" class="hidden"></p>
+        <div id="fields"></div>
+        <button id="all" type="button" class="blue" style="width:100%" data-t="copyAll"></button>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+          <h3 style="font-size:20px" data-t="safety"></h3>
+          <div id="risks"></div>
+          <p class="hint"><span data-t="safetyNote"></span> <a href="https://tmsearch.uspto.gov/" target="_blank" rel="noopener">USPTO</a> · <a href="https://euipo.europa.eu/eSearch/" target="_blank" rel="noopener">EUIPO</a></p>
+        </div>
+      </div>
+      <p class="hint" id="usage"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PAY / ACCOUNT ============ -->
+<section id="vPay" class="wrap hidden" style="max-width:720px;padding-top:24px;padding-bottom:40px">
+  <button type="button" id="backApp" data-t="back"></button>
+  <div class="card" style="margin-top:14px">
+    <h2 data-t="myAccount"></h2>
+    <p id="accEmail" class="ltr" style="margin:6px 0"></p>
+    <p id="accStatus" style="font-weight:600;margin:0"></p>
+    <p id="accUsage" class="hint"></p>
+    <button type="button" id="btnOut" style="margin-top:10px" data-t="signOut"></button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2 data-t="subscribe"></h2>
+    <p class="price" style="margin:14px 0 4px"><span id="priceUsd">$5</span> <small data-t="perMonth"></small></p>
+    <p class="hint" id="priceDzd"></p>
+    <h3 style="font-size:18px;margin-top:18px" data-t="step1"></h3>
+    <div id="methods"></div>
+    <h3 style="font-size:18px;margin-top:18px" data-t="step2"></h3>
+    <form id="fPay">
+      <div class="row">
+        <div><label for="pMethod" data-t="method"></label><select id="pMethod"></select></div>
+        <div><label for="pMonths" data-t="months"></label>
+          <select id="pMonths"><option value="1">1</option><option value="3">3</option><option value="6">6</option><option value="12">12</option></select></div>
+      </div>
+      <label for="pRef" data-t="txRef"></label>
+      <input id="pRef" required maxlength="200" class="ltr">
+      <button class="main" type="submit" data-t="sendPay"></button>
+      <p class="err" id="payErr"></p>
+      <p class="okt" id="payOk"></p>
+    </form>
+    <p class="hint" id="support"></p>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

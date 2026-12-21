@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:#0b0b0c}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.nav button{flex:none}
+.nav .on{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;border-top:6px solid var(--c,var(--blue))}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.kpi b{font-size:30px;font-weight:800;line-height:1.2}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:140px;margin-top:10px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--c);min-height:2px}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.item .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.acts button{min-height:38px;font-size:14px}
+.g{background:var(--green);color:#fff}.r{background:var(--red);color:#fff}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--field)}
+.tag.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.tag.tr{background:color-mix(in srgb,var(--amber) 25%,transparent)}
+.tag.ex{background:color-mix(in srgb,var(--red) 16%,transparent)}
+section.p{padding:6px 0 40px}
+section.p h2{font-size:24px;margin:10px 0 12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>لوحة التحكم</b><button id="out" class="hidden">خروج</button></div></header>
+
+<section id="login" class="auth hidden">
+  <h1>دخول المدير</h1>
+  <form id="fLogin">
+    <label for="email">البريد</label><input id="email" type="email" autocomplete="email" class="ltr" required>
+    <label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" class="ltr" required>
+    <button class="main">دخول</button>
+    <p class="err" id="lErr"></p>
+  </form>
+</section>
+
+<div id="panel" class="wrap hidden">
+  <nav class="nav">
+    <button data-v="stats" class="on">الإحصائيات</button>
+    <button data-v="pays">المدفوعات <span id="pendN"></span></button>
+    <button data-v="users">الزبائن</button>
+    <button data-v="settings">الإعدادات</button>
+  </nav>
+
+  <section class="p" id="v-stats">
+    <div class="kpis" id="kpis"></div>
+    <div class="card" style="margin-top:16px"><h3>التسجيلات — آخر 14 يوماً</h3><div class="bars" id="bSign" style="--c:var(--blue)"></div></div>
+    <div class="card" style="margin-top:12px"><h3>الليستنجات المولّدة — آخر 14 يوماً</h3><div class="bars" id="bGen" style="--c:var(--green)"></div></div>
+  </section>
+
+  <section class="p hidden" id="v-pays">
+    <h2>مدفوعات تنتظر التحقق</h2>
+    <div id="pending"></div>
+    <h2>كل المدفوعات</h2>
+    <div id="allPays"></div>
+  </section>
+
+  <section class="p hidden" id="v-users">
+    <h2>الزبائن</h2>
+    <div class="row">
+      <input id="q" placeholder="ابحث بالبريد" class="ltr">
+      <select id="flt"><option value="">الكل</option><option value="sub">مشتركون</option><option value="trial">في التجربة</option><option value="exp">منتهون</option><option value="sus">موقوفون</option></select>
+    </div>
+    <p class="hint" id="uCount"></p>
+    <div id="users"></div>
+  </section>
+
+  <section class="p hidden" id="v-settings">
+    <h2>الإعدادات</h2>
+    <form id="fSet" class="card"></form>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
