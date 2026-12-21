@@ -11,12 +11,21 @@ const SETTINGS = [
   ["price_usd", "سعر الاشتراك الشهري بالدولار"],
   ["price_dzd", "السعر بالدينار (لبريدي موب / CCP) — اتركه فارغاً لإخفائه"],
   ["trial_hours", "مدة التجربة المجانية بالساعات (للحسابات الجديدة)"],
-  ["monthly_limit", "الحد الأقصى لليستنجات لكل زبون في 30 يوماً"],
+  ["monthly_limit", "رصيد المشترك في 30 يوماً (الليستنج = 1، النيشات = حسب الإعداد)"],
   ["pay_usdt_trc20", "عنوان USDT (TRC20)"],
   ["pay_binance_id", "Binance Pay ID"],
   ["pay_redotpay", "RedotPay ID / البريد"],
   ["pay_baridimob", "رقم RIP بريدي موب / CCP + الاسم"],
-  ["support_contact", "وسيلة التواصل للدعم (واتساب، تيليغرام، بريد)"],
+  ["support_whatsapp", "رقم واتساب للدعم بالصيغة الدولية (مثلاً 213612345678) — يظهر زر واتساب للزبائن"],
+  ["support_telegram", "اسم المستخدم في تيليغرام للدعم (مثلاً mehdi_support) — يظهر زر تيليغرام"],
+  ["support_contact", "نص إضافي للدعم (اختياري، مثلاً بريد)"],
+  ["trial_limit", "رصيد التجربة المجانية (كم رصيداً يأخذ الحساب الجديد)"],
+  ["credits_niches", "كم رصيداً يكلّف بحث النيشات"],
+  ["credits_trending", "كم رصيداً يكلّف بحث «الجديد الآن» (يبحث في الويب)"],
+  ["score_bsr_good", "تقييم النيش: BSR جيد إذا كان أقل من"],
+  ["score_bsr_ok", "تقييم النيش: BSR مقبول إذا كان أقل من"],
+  ["score_results_low", "تقييم النيش: منافسة قليلة إذا كانت النتائج أقل من"],
+  ["score_results_high", "تقييم النيش: منافسة متوسطة إذا كانت النتائج أقل من"],
   ["model", "نموذج الذكاء الاصطناعي (لا تغيّره إلا إذا كنت تعرف)"],
   ["cost_in_per_mtok", "تكلفة المليون توكن مدخل بالدولار (للإحصائيات)"],
   ["cost_out_per_mtok", "تكلفة المليون توكن مخرج بالدولار (للإحصائيات)"],
@@ -65,7 +74,9 @@ async function loadStats() {
     ["ينتهي خلال 3 أيام", s.expiring_3d, "var(--amber)"],
     ["ليستنجات اليوم", s.gens_today, "var(--green)"],
     ["ليستنجات 30 يوماً", s.gens_30d, "var(--green)"],
+    ["أبحاث نيشات 30 يوماً", s.niches_30d ?? 0, "var(--blue)"],
     ["مداخيل 30 يوماً", money(s.revenue_30d), "var(--green)"],
+    ["مداخيل بريدي موب 30 يوماً", (+s.revenue_dzd_30d || 0) + " DZD", "var(--green)"],
     ["تكلفة الذكاء الاصطناعي 30 يوماً", money(s.cost_30d), "var(--red)"],
     ["الربح التقريبي 30 يوماً", money(profit), profit >= 0 ? "var(--green)" : "var(--red)"],
     ["كل المداخيل", money(s.revenue_total), "var(--blue)"],
@@ -138,7 +149,7 @@ function drawUsers() {
   $("users").innerHTML = list.slice(0, 300).map((u) => {
     const [, lbl, cls] = state(u);
     return `<div class="item"><div class="h"><b dir="ltr">${esc(u.email)}</b><span class="tag ${cls}">${lbl}</span></div>
-    <div class="hint">التسجيل: ${dt(u.created_at)} · التجربة حتى: ${dt(u.trial_ends)}<br>الاشتراك حتى: <b>${dt(u.sub_ends)}</b> · ليستنجات 30 يوماً: ${esc(u.used_30d)} · دفع إجمالاً: ${esc(u.paid_total)}</div>
+    <div class="hint">التسجيل: ${dt(u.created_at)} · التجربة حتى: ${dt(u.trial_ends)}<br>الاشتراك حتى: <b>${dt(u.sub_ends)}</b> · رصيد مستعمل 30 يوماً: ${esc(u.used_30d)} · دفع إجمالاً: ${esc(u.paid_total)}</div>
     <div class="acts"><button data-add="30" data-u="${u.id}">+30 يوماً</button><button data-add="7" data-u="${u.id}">+7 أيام</button><button data-add="1" data-u="${u.id}">+1 يوم</button><button data-add="-30" data-u="${u.id}">−30 يوماً</button>
     ${u.suspended ? `<button class="g" data-sus="0" data-u="${u.id}">إلغاء الإيقاف</button>` : `<button class="r" data-sus="1" data-u="${u.id}">إيقاف</button>`}</div></div>`;
   }).join("") || '<p class="hint">لا يوجد زبائن.</p>';
